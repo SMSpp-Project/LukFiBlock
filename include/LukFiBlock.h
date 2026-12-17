@@ -50,119 +50,122 @@ namespace SMSpp_di_unipi_it
 /*--------------------------------------------------------------------------*/
 /*--------------------------- GENERAL NOTES --------------------------------*/
 /*--------------------------------------------------------------------------*/
- /// Implementation of a simple LukFi Block concept.
- /* In the sequel is reported the optimal value of the implemented
-    functions. For a detailed description we refer to the paper
-    "Piecewise-quadratic approximations in convex numerical optimization"
-     Siam Journal on Optimization. 21(4):1418-1438
-    by A. Astorino, A. Frangioni, M. Gaudioso and E. Gorgone
-
-  1. Rosenbrock  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = 0
-
-  2. Crescent    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = 0
-
-  3. CB2 (Charalambous/Bandler)  - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 1.9522245
-
-  4. CB3 (Charalambous/Bandler)  - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 2
-
-  5. DEM (Demyanov/Malozemov)  - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -3
-
-  6. QL    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 7.20
-
-  7. LQ    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -1.4142136
-
-  8. Mifflin1      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -1
-
-  9. Mifflin2      - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = -1
-
-  10. Wolfe   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -8
-
-  11. Rosen-Suzuki    - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -44
-
-  12. Shor    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 22.600162
-
-  13. Maxquad   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = -0.8414083
-
-  14. Maxq    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  15. Maxl    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  16. TR48    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = - 638565.0
-
-  17. Colville1   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = -32.348679
-
-  18. HS78  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = -2.9197004
-
-  19. Gill  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex
-     opt. value = 9.7857
-
-  20. Goffin  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  21. MXHILB    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  22. L1HILB    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  23. smooth     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  24. AbsVal     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = 0
-
-  25. MaxQR    - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - convex
-     opt. value = not defined
-
-  26. Lewis   - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-     - nonconvex, piecewise quadratic and continuous: x_0^2 - x_1 for
-       x_1 <= 0, x_0^2 + x_1 for 0 < x_1 < x_0^2, 3 x_0^2 - x_1 for
-       x_0^2 <= x_1 <= 4 x_0^2 (x_0 != 0), - 5 x_0^2 + x_1 above
-     - unbounded below, f( t , 4 t^2 ) = - t^2; the origin, where f = 0, is
-       a stationary point but not a minimum   */
+ /// a Block with one of the classical test functions of nonsmooth optimization
+ /** A LukFiBlock is the unconstrained minimization of one of 26 test
+  * functions of nonsmooth (and in part nonconvex) optimization: the
+  * functions 1 to 22 are among those of [L. Luksan, J. Vlcek, "Test
+  * Problems for Nonsmooth Unconstrained and Linearly Constrained
+  * Optimization", Technical Report V-798, Institute of Computer Science,
+  * Academy of Sciences of the Czech Republic, Prague, 2000], and the set is
+  * described in [A. Astorino, A. Frangioni, M. Gaudioso, E. Gorgone,
+  * "Piecewise-quadratic approximations in convex numerical optimization",
+  * SIAM Journal on Optimization 21(4), 1418-1438, 2011,
+  * doi:10.1137/100817930]. Its
+  * abstract representation is one ColVariable per variable, with no
+  * constraint, and an FRealObjective whose Function is a LukFiFunction, a
+  * C05Function that computes the value and a subgradient (a gradient where
+  * the function is differentiable) of the chosen function.
+  *
+  * The function is chosen by its number \f$ F \in \{ 1 , \ldots , 26 \}
+  * \f$, the first datum of load() and the dimension name_f of
+  * deserialize(); the number of variables \f$ n \f$ is the second datum, but
+  * it is fixed by the function for all but smooth, AbsVal and MaxQR, which
+  * take it as given. With \f$ x \in \mathbb{R}^n \f$ (indices from 1), the
+  * functions are the following, each with its \f$ n \f$, whether it is
+  * convex, and its optimal value \f$ f^* \f$:
+  *
+  * 1. Rosenbrock (\f$ n = 2 \f$, nonconvex, \f$ f^* = 0 \f$):
+  *    \f$ 100 ( x_2 - x_1^2 )^2 + ( 1 - x_1 )^2 \f$;
+  * 2. Crescent (\f$ n = 2 \f$, nonconvex, \f$ f^* = 0 \f$):
+  *    \f$ \max\{ x_1^2 + ( x_2 - 1 )^2 + x_2 - 1 \,,\,
+  *    - x_1^2 - ( x_2 - 1 )^2 + x_2 + 1 \} \f$;
+  * 3. CB2 of Charalambous and Bandler (\f$ n = 2 \f$, convex,
+  *    \f$ f^* = 1.9522245 \f$): \f$ \max\{ x_1^2 + x_2^4 \,,\,
+  *    ( 2 - x_1 )^2 + ( 2 - x_2 )^2 \,,\, 2 e^{x_2 - x_1} \} \f$;
+  * 4. CB3 of Charalambous and Bandler (\f$ n = 2 \f$, convex,
+  *    \f$ f^* = 2 \f$): as CB2 with \f$ x_1^4 + x_2^2 \f$ as first term;
+  * 5. DEM of Demyanov and Malozemov (\f$ n = 2 \f$, convex,
+  *    \f$ f^* = -3 \f$): \f$ \max\{ 5 x_1 + x_2 \,,\, - 5 x_1 + x_2
+  *    \,,\, x_1^2 + x_2^2 + 4 x_2 \} \f$;
+  * 6. QL (\f$ n = 2 \f$, convex, \f$ f^* = 7.2 \f$): with
+  *    \f$ q = x_1^2 + x_2^2 \f$, \f$ \max\{ q \,,\, q + 10 ( 4 - 4 x_1 - x_2 )
+  *    \,,\, q + 10 ( 6 - x_1 - 2 x_2 ) \} \f$;
+  * 7. LQ (\f$ n = 2 \f$, convex, \f$ f^* = - \sqrt{2} \f$):
+  *    \f$ \max\{ - x_1 - x_2 \,,\, - x_1 - x_2 + x_1^2 + x_2^2 - 1 \} \f$;
+  * 8. Mifflin1 (\f$ n = 2 \f$, convex, \f$ f^* = -1 \f$):
+  *    \f$ - x_1 + 20 \max\{ x_1^2 + x_2^2 - 1 \,,\, 0 \} \f$;
+  * 9. Mifflin2 (\f$ n = 2 \f$, nonconvex, \f$ f^* = -1 \f$):
+  *    \f$ - x_1 + 2 ( x_1^2 + x_2^2 - 1 ) + 1.75 | x_1^2 + x_2^2 - 1 | \f$;
+  * 10. Wolfe (\f$ n = 2 \f$, convex, \f$ f^* = -8 \f$):
+  *    \f$ 5 \sqrt{ 9 x_1^2 + 16 x_2^2 } \f$ if \f$ x_1 \geq | x_2 | \f$,
+  *    \f$ 9 x_1 + 16 | x_2 | \f$ if \f$ 0 < x_1 < | x_2 | \f$, and
+  *    \f$ 9 x_1 + 16 | x_2 | - x_1^9 \f$ if \f$ x_1 \leq 0 \f$;
+  * 11. Rosen-Suzuki (\f$ n = 4 \f$, convex, \f$ f^* = -44 \f$):
+  *    \f$ \max\{ f_0 \,,\, f_0 + 10 g_1 \,,\, f_0 + 10 g_2 \,,\,
+  *    f_0 + 10 g_3 \} \f$ with
+  *    \f$ f_0 = x_1^2 + x_2^2 + 2 x_3^2 + x_4^2 - 5 x_1 - 5 x_2 - 21 x_3
+  *    + 7 x_4 \f$,
+  *    \f$ g_1 = x_1^2 + x_2^2 + x_3^2 + x_4^2 + x_1 - x_2 + x_3 - x_4 - 8
+  *    \f$, \f$ g_2 = x_1^2 + 2 x_2^2 + x_3^2 + 2 x_4^2 - x_1 - x_4 - 10 \f$
+  *    and \f$ g_3 = x_1^2 + x_2^2 + x_3^2 + 2 x_1 - x_2 - x_4 - 5 \f$;
+  * 12. Shor (\f$ n = 5 \f$, convex, \f$ f^* = 22.600162 \f$):
+  *    \f$ \max_{i = 1}^{10} b_i \sum_{j = 1}^5 ( x_j - a_{ij} )^2 \f$;
+  * 13. Maxquad (\f$ n = 10 \f$, convex, \f$ f^* = -0.8414083 \f$):
+  *    \f$ \max_{i = 1}^5 x^\top A^i x - ( b^i )^\top x \f$, with
+  *    \f$ A^i_{jk} = A^i_{kj} = e^{j / k} \cos( j k ) \sin( i ) \f$ for
+  *    \f$ j < k \f$, \f$ A^i_{jj} = ( j / 10 ) | \sin( i ) |
+  *    + \sum_{k \neq j} | A^i_{jk} | \f$ and
+  *    \f$ b^i_j = e^{j / i} \sin( i j ) \f$;
+  * 14. Maxq (\f$ n = 20 \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \max_i x_i^2 \f$;
+  * 15. Maxl (\f$ n = 20 \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \max_i | x_i | \f$;
+  * 16. TR48 (\f$ n = 48 \f$, convex, \f$ f^* = -638565 \f$):
+  *    \f$ \sum_{j = 1}^{48} d_j \max_{i = 1}^{48} ( x_i - a_{ij} ) -
+  *    \sum_{i = 1}^{48} s_i x_i \f$;
+  * 17. Colville1 (\f$ n = 5 \f$, nonconvex, \f$ f^* = -32.348679 \f$):
+  *    \f$ e^\top x + \sum_{j = 1}^5 d_j x_j^3 + x^\top C x + 50 \max\{ 0
+  *    \,,\, \max_{i = 1}^{10} ( b_i - a_i^\top x ) \} \f$;
+  * 18. HS78 (\f$ n = 5 \f$, nonconvex, \f$ f^* = -2.9197004 \f$):
+  *    \f$ x_1 x_2 x_3 x_4 x_5 + 10 ( | \sum_i x_i^2 - 10 | +
+  *    | x_2 x_3 - 5 x_4 x_5 | + | x_1^3 + x_2^3 + 1 | ) \f$;
+  * 19. Gill (\f$ n = 10 \f$, nonconvex, \f$ f^* = 9.7857 \f$):
+  *    \f$ \max\{ f_1 , f_2 , f_3 \} \f$ with
+  *    \f$ f_1 = \sum_i ( x_i - 1 )^2 + 10^{-3} ( x_i^2 - 1/4 )^2 \f$,
+  *    \f$ f_2 = x_1^2 + ( x_2 - x_1^2 - 1 )^2 + \sum_{i = 1}^{29} r_i^2 \f$,
+  *    \f$ r_i = \sum_{j = 1}^n ( j - 1 ) x_j t_i^{j - 2} -
+  *    ( \sum_{j = 1}^n x_j t_i^{j - 1} )^2 - 1 \f$,
+  *    \f$ t_i = i / 29 \f$, and \f$ f_3 = \sum_{i = 2}^n 100 ( x_i -
+  *    x_{i - 1}^2 )^2 + ( 1 - x_i )^2 \f$;
+  * 20. Goffin (\f$ n = 50 \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ 50 \max_i x_i - \sum_i x_i \f$;
+  * 21. MXHILB (\f$ n = 50 \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \max_i | \sum_j x_j / ( i + j - 1 ) | \f$;
+  * 22. L1HILB (\f$ n = 50 \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \sum_i | \sum_j x_j / ( i + j - 1 ) | \f$;
+  * 23. smooth (any \f$ n \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \frac{1}{2} \| x \|_2^2 \f$;
+  * 24. AbsVal (any \f$ n \f$, convex, \f$ f^* = 0 \f$):
+  *    \f$ \| x \|_1 \f$;
+  * 25. MaxQR (any \f$ n \f$, convex, \f$ f^* \f$ depends on the data):
+  *    \f$ \max_{j = 1}^m a_j + b_j \| x - c^j \|_2 \f$, with
+  *    \f$ m \f$ = intNrCmp [see LukFiFunction] and the data drawn at each
+  *    compute() by a std::mt19937 seeded with intseed, \f$ b_j \f$
+  *    uniform in \f$ [ 0 , 100 ) \f$ and \f$ a_j \f$ and the entries of
+  *    \f$ c^j \f$ uniform in \f$ ( -100 , 100 ] \f$;
+  * 26. Lewis (\f$ n = 2 \f$, nonconvex, unbounded below): the
+  *    continuous piecewise quadratic function equal to
+  *    \f$ x_1^2 - x_2 \f$ for \f$ x_2 \leq 0 \f$, to \f$ x_1^2 + x_2 \f$
+  *    for \f$ 0 < x_2 < x_1^2 \f$, to \f$ 3 x_1^2 - x_2 \f$ for
+  *    \f$ x_1^2 \leq x_2 \leq 4 x_1^2 \f$ (\f$ x_1 \neq 0 \f$), and to
+  *    \f$ - 5 x_1^2 + x_2 \f$ above; since \f$ f( t , 4 t^2 ) = - t^2 \f$
+  *    it is unbounded below, and the origin, where \f$ f = 0 \f$, is a
+  *    stationary point but not a minimum.
+  *
+  * The data \f$ a_{ij} \f$, \f$ b_i \f$, \f$ C \f$, \f$ d \f$,
+  * \f$ e \f$ and \f$ s \f$ of Shor, TR48 and Colville1 are those of the
+  * collections, written in the source. Each function starts from its
+  * classical initial point [see SetInitialPoint()]. */
 
 class LukFiBlock : public Block {
 
@@ -185,6 +188,11 @@ public:
 /*--------------------------------------------------------------------------*/
 /*--------------------------- GENERAL NOTES --------------------------------*/
 /*--------------------------------------------------------------------------*/
+/// the C05Function of a LukFiBlock
+/** The C05Function of the objective of a LukFiBlock: the test function
+ * chosen by its number [see LukFiBlock], of which compute() gives the value
+ * and a subgradient. Its own parameters are intNrCmp and intseed, both used
+ * only by MaxQR [see int_par_type_LukF]. */
 
 class LukFiFunction : public C05Function {
 
@@ -317,10 +325,18 @@ class LukFiFunction : public C05Function {
 
 /*--------------------------------------------------------------------------*/
 
+  /// the int parameters of LukFiFunction, on top of those of C05Function
   enum int_par_type_LukF {
-   intNrCmp = intLastParC05F , // number of component functions
-   intseed ,                  // seed for random number generation
-   intLastParLukF
+   intNrCmp = intLastParC05F ,  ///< number of component functions [1]
+   /**< The number \f$ m \f$ of the pieces
+    * \f$ a_j + b_j \| x - c^j \|_2 \f$ of the function MaxQR (25), the
+    * only one that uses it [see LukFiBlock]. */
+   intseed ,                    ///< seed of the random data [0]
+   /**< The seed of the std::mt19937 that draws the data of MaxQR (25),
+    * reseeded at each compute(), so that the same seed gives the same
+    * function; the other functions do not use it. */
+   intLastParLukF               ///< first new int parameter of derived
+                                ///< classes
    };  // end( int_par_type_LukF )
 
 /** @} ---------------------------------------------------------------------*/
@@ -356,8 +372,8 @@ class LukFiFunction : public C05Function {
  *  @{ */
 
  /// set a given integer (int) numerical parameter
- /** Set a given integer (int) numerical parameter. The method sets the maximum
-  *  size of both the local and the global pool  */
+ /** Sets intNrCmp, intseed [see int_par_type_LukF] and intGPMaxSz of
+  * C05Function; the others go to C05Function::set_par(). */
 
  void set_par( const idx_type par , const int value ) override;
 
@@ -393,7 +409,10 @@ class LukFiFunction : public C05Function {
  FunctionValue get_value( void ) override { return( FiVal ); }
 
 /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
- /// returns true only if this Function is convex
+ /// returns true, whatever the function
+ /** Returns true for every function, the nonconvex ones (Rosenbrock,
+  * Crescent, Mifflin2, Colville1, HS78, Gill, Lewis, see LukFiBlock)
+  * included. */
 
  bool is_convex( void ) override { return( true ); }
 
@@ -524,7 +543,7 @@ class LukFiFunction : public C05Function {
 /*--------------------------------------------------------------------------*/
 
  v_col_var v_vars;
- int NameF;       ///< name (number) of the function at point Lambda
+ int NameF;       ///< the number of the function [see LukFiBlock]
  Index NrCmp;     ///< number of component functions
  int seed;        ///< seed for random number generation
 
@@ -595,10 +614,12 @@ class LukFiFunction : public C05Function {
  /// load the LukFiBlock out of an istream
  /** Load the LukFiBlock out of an istream. The format is:
   *
-  * number of variables ,
-  * name of the function
-  * number of components ,
-  * seed
+  * - the number \f$ F \in \{ 1 , \ldots , 26 \} \f$ of the function
+  *   [see the class];
+  * - the number of variables, used only by smooth, AbsVal and MaxQR (the
+  *   other functions fix their own);
+  * - a ComputeConfig of the LukFiFunction, which sets, e.g., intNrCmp and
+  *   intseed of MaxQR [see LukFiFunction::int_par_type_LukF].
   *
   * Since only one format is supported, \p frmt is ignored. */
 
@@ -656,7 +677,7 @@ class LukFiFunction : public C05Function {
  std::vector< ColVariable > x;       /// the variables
  FRealObjective f;                   /// the objective function
 
- int NameF;       ///< name (number) of the function at point Lambda
+ int NameF;       ///< the number of the function [see LukFiBlock]
  int NrCmp;       ///< number of component functions
  int seed;        ///< seed for random number generation
 

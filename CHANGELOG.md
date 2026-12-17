@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- the Doxygen of `LukFiBlock` gives each of the 26 test functions with its
+  formula in LaTeX, its number of variables, its convexity and its optimal
+  value, cites the report of Luksan and Vlcek and the paper of Astorino,
+  Frangioni, Gaudioso and Gorgone (SIAM J. Optim. 2011), and documents
+  `intNrCmp` [1] and `intseed` [0] of `LukFiFunction`, the number of pieces
+  of MaxQR and the seed of its data, and that `is_convex()` returns true for
+  every function
+
 - the makefiles give the shared library of the module by default, a DLL on
   Windows, as CMake does, and its objects with `SMSppSTATIC` [see
   `lib/makefile-shared` of SMS++]
@@ -19,6 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   next to them only where there are any, and the installed run-time path is
   the one of `smspp_install_rpath()`, with no test on the system or on the
   compiler [see `SMSppModule.cmake` of SMS++]; CMake 3.24 or later is needed
+
+### Fixed
+
+- the Doxygen of `LukFiBlock::load()` gives the format that it reads, the
+  number of the function, the number of variables and a `ComputeConfig`,
+  instead of the number of variables, the function, the number of
+  components and the seed
 
 ## [0.7.0] - 2026-11-16
 
