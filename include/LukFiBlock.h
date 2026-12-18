@@ -409,12 +409,21 @@ class LukFiFunction : public C05Function {
  FunctionValue get_value( void ) override { return( FiVal ); }
 
 /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
- /// returns true, whatever the function
- /** Returns true for every function, the nonconvex ones (Rosenbrock,
-  * Crescent, Mifflin2, Colville1, HS78, Gill, Lewis, see LukFiBlock)
-  * included. */
+ /// returns true only if this Function is convex
+ /** Returns false for the seven nonconvex functions of the list in the
+  * comments of LukFiBlock, i.e., Rosenbrock (1), Crescent (2), Mifflin2
+  * (9), Colville1 (17), HS78 (18), Gill (19) and Lewis (26), true for all
+  * the others. */
 
- bool is_convex( void ) override { return( true ); }
+ bool is_convex( void ) override {
+  switch( NameF ) {
+   case( 1 ): case( 2 ): case( 9 ): case( 17 ): case( 18 ): case( 19 ):
+   case( 26 ):
+    return( false );
+   default:
+    return( true );
+   }
+  }
 
 /*--------------------------------------------------------------------------*/
 /// retrieve the coefficients (g vector) of a linearization in a vector

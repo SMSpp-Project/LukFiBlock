@@ -10,7 +10,8 @@
  *
  * - the number of ColVariable of the Block and of active Variable of the
  *   LukFiFunction, the dimension of the functions of fixed dimension being
- *   the tabulated one whatever the stream asks for;
+ *   the tabulated one whatever the stream asks for, and is_convex() of the
+ *   LukFiFunction against the tabulated convexity;
  *
  * - the value at the starting point the LukFiBlock sets, against the one
  *   computed by hand from the definition of the function, and the value at
@@ -404,8 +405,8 @@ void test_function( const Case & c )
 	  std::to_string( i ) );
    break;
    }
- if( c.convex )
-  check( f->is_convex() , std::string( c.label ) + ": not said convex" );
+ check( f->is_convex() == c.convex , std::string( c.label ) +
+	( c.convex ? ": not said convex" : ": said convex" ) );
 
  const Vec x0 = get_x( blk );
 
