@@ -371,6 +371,9 @@ class LukFiFunction : public C05Function {
 /** @name Other initializations
  *  @{ */
 
+ using C05Function::set_par;  // restore the hidden overloaded methods
+ using C05Function::get_int_par;
+
  /// set a given integer (int) numerical parameter
  /** Sets intNrCmp, intseed [see int_par_type_LukF] and intGPMaxSz of
   * C05Function; the others go to C05Function::set_par(). */

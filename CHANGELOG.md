@@ -36,6 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `LukFiBlock::LukFiFunction` keeps in view all the `set_par()` and
+  `get_*_par()` of its base, by index and by name, which those it redefines
+  hid when it is the static type of the call (e.g.,
+  `set_par( "intMaxIter" , 5 )` did not compile); a double given to it by
+  index, since it only redefines the int version, was converted to int
+
 - the Doxygen of `LukFiBlock::load()` gives the format that it reads, the
   number of the function, the number of variables and a `ComputeConfig`,
   instead of the number of variables, the function, the number of
