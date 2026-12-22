@@ -7,12 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- `LukFiFunction::is_convex()` returned true for all the functions, the
-  seven nonconvex ones included (Rosenbrock, Crescent, Mifflin2, Colville1,
-  HS78, Gill and Lewis): it returns false for these
-
 ### Changed
 
 - the Doxygen of `LukFiBlock` gives each of the 26 test functions with its
@@ -35,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   compiler [see `SMSppModule.cmake` of SMS++]; CMake 3.24 or later is needed
 
 ### Fixed
+
+- `LukFiFunction::is_convex()` returned true for all the functions, the
+  seven nonconvex ones included (Rosenbrock, Crescent, Mifflin2, Colville1,
+  HS78, Gill and Lewis): it returns false for these
+
 
 - `LukFiBlock::LukFiFunction` keeps in view all the `set_par()` and
   `get_*_par()` of its base, by index and by name, which those it redefines
