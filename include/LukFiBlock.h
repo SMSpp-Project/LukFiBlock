@@ -376,7 +376,12 @@ class LukFiFunction : public C05Function {
 
  /// set a given integer (int) numerical parameter
  /** Sets intNrCmp, intseed [see int_par_type_LukF] and intGPMaxSz of
-  * C05Function; the others go to C05Function::set_par(). */
+  * C05Function; the others go to C05Function::set_par(). intGPMaxSz is
+  * kept and given back by get_int_par(), as a Solver such as BundleSolver
+  * asks for a global pool of at least a given size and then names its
+  * linearizations within it, but the pool stores nothing:
+  * store_linearization() does nothing and get_linearization_constant()
+  * throws for any name but the current point. */
 
  void set_par( const idx_type par , const int value ) override;
 
